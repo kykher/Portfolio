@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Charlotte Kher | Portfolio</title>
+
+    <style>
+        /* =========================
+           GLOBAL SETTINGS
+        ========================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            background: #111;
+            color: #eee;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --gold: #ffcc66;
+            --purple: #54305f;
+            --dark: #111;
+            --card: #202020;
+            --grey: #aaa;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(17, 17, 17, .85);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            border-bottom: 1px solid #ffffff10;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav .nav-links a {
+            font-size: 14px;
+            color: #bbb;
+            transition: .3s;
+            position: relative;
+        }
+
+        nav .nav-links a:hover,
+        nav .nav-links a.active {
+            color: var(--gold);
+        }
+
+        nav .nav-links a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -7px;
+            left: 0;
+            background: var(--gold);
+            transition: .3s;
+        }
+
+        nav .nav-links a:hover::after,
+        nav .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           HOMEPAGE / HERO
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+            padding: 130px 8% 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 45%,
+                    #54305f 0%,
+                    #28172e 35%,
+                    #111 75%);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: .25;
+            pointer-events: none;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+
+        .hero::before {
+            width: 300px;
+            height: 300px;
+            background: #a65bc1;
+            top: 15%;
+            left: 5%;
+        }
+
+        .hero::after {
+            width: 350px;
+            height: 350px;
+            background: #ffcc66;
+            bottom: 0;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-tag {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            animation: fadeDown 1s both;
+        }
+
+        .hero h1 {
+            font-size: clamp(55px, 10vw, 125px);
+            line-height: 1;
+            margin-bottom: 25px;
+            font-weight: 800;
+            animation: fadeUp 1s .2s both;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-description {
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #ccc;
+            font-size: 17px;
+            animation: fadeUp 1s .4s both;
+        }
+
+        .hero-buttons {
+            margin-top: 35px;
+            animation: fadeUp 1s .6s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 28px;
+            border-radius: 40px;
+            margin: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: #111;
+        }
+
+        .btn-primary:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px #ffcc6655;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: #111;
+            transform: translateY(-5px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            color: #aaa;
+            font-size: 12px;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================= */
+
+        section:not(.hero) {
+            padding: 110px 8%;
+            min-height: 70vh;
+        }
+
+        .section-heading {
+            margin-bottom: 45px;
+        }
+
+        .section-heading .small-title {
+            color: var(--gold);
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(35px, 5vw, 55px);
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: var(--grey);
+            line-height: 1.7;
+        }
+
+        /* =========================
+           ABOUT ME
+        ========================= */
+
+        .about-section {
+            background: #151515;
+        }
+
+        .about-content {
+            max-width: 850px;
+            line-height: 1.9;
+            color: #bbb;
+            font-size: 16px;
+        }
+
+        .about-content strong {
+            color: var(--gold);
+        }
+
+        .about-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .detail-box {
+            background: var(--card);
+            padding: 25px;
+            border: 1px solid #ffffff10;
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .detail-box:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .detail-box h3 {
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .detail-box p {
+            color: #bbb;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .skills span {
+            padding: 9px 14px;
+            background: #ffffff0c;
+            border: 1px solid #ffffff20;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #ddd;
+        }
+
+        /* =========================
+           PROJECT GALLERIES
+        ========================= */
+
+        .portfolio-section {
+            background: #111;
+        }
+
+        .web-section {
+            background: #151515;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #ffffff0c;
+            transition: transform .4s, box-shadow .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #ffcc6655;
+            box-shadow: 0 15px 35px #0008;
+        }
+
+        .card-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-info {
+            padding: 22px;
+        }
+
+        .card-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card-info p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* =========================
+           PROJECT MODAL
+        ========================= */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .92);
+            z-index: 200;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            max-width: 750px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #222;
+            padding: 20px;
+            border-radius: 15px;
+            transform: translateY(30px);
+            transition: .3s;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal img {
+            width: 100%;
+            max-height: 55vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .modal iframe {
+            width: 100%;
+            height: 70vh;
+            border: none;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .modal h3 {
+            margin: 20px 0 10px;
+            color: var(--gold);
+        }
+
+        .modal p {
+            color: #bbb;
+            line-height: 1.7;
+        }
+
+        .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            padding: 0 5px 10px;
+        }
+
+        /* =========================
+           SCROLL ANIMATION
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+        /* =========================
+   CONTACT SECTION
+========================= */
+
+        .contact-section {
+            background: #151515;
+            text-align: center;
+        }
+
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 750px;
+            margin: 40px auto 0;
+        }
+
+        .contact-item {
+            display: block;
+            background: var(--card);
+            padding: 30px;
+            border: 1px solid #ffffff10;
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .contact-item h3 {
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .contact-item p {
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .contact-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            background: #0b0b0b;
+            text-align: center;
+            padding: 35px 20px;
+            color: #888;
+            line-height: 2;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* =========================
+           KEYFRAME ANIMATIONS
+        ========================= */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(60px, -40px);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            nav {
+                padding: 18px 6%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                right: 5%;
+                width: 190px;
+                background: #222;
+                border: 1px solid #ffffff20;
+                border-radius: 12px;
+                padding: 20px;
+                flex-direction: column;
+                gap: 22px;
+            }
+
+            nav.open .nav-links {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            section:not(.hero) {
+                padding: 85px 6%;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-details {
+                grid-template-columns: 1fr;
+            }
+
+            .card-image {
+                height: 230px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav id="nav">
+
+        <a href="#home" class="logo">
+            C.<span>KHER</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#visual">Visual Design</a>
+            <a href="#web">Website</a>
+            <a href="#photo">Photography</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+
+    <!-- HOMEPAGE -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="hero-tag">
+                OPEN TO INTERNSHIPS & COLLAB0RATIONS · KL & REMOTE
+            </p>
+
+            <h1>
+                KAR YAN <span>KHER.</span>
+            </h1>
+
+            <p class="hero-description">
+                MULTIMEDIA DESIGNER & VISUAL ARTIST
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#visual" class="btn btn-primary">
+                    Explore My Work →
+                </a>
+
+                <a href="pdf/Resume.pdf" download class="btn btn-outline">
+                    Download Resume ↓
+                </a>
+                <a href="https://www.behance.net/karyankher" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-outline">
+                    Visit My Behance ↗
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="scroll-indicator">
+            SCROLL TO EXPLORE ↓
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT ME -->
+
+    <section class="about-section" id="about">
+
+        <div class="section-heading reveal">
+
+            <p class="small-title">GET TO KNOW ME</p>
+
+            <h2>About Me.</h2>
+
+        </div>
+
+        <div class="about-content reveal">
+
+            <p>
+                I'm Kher Kar Yan, or Charlotte Kher, a Year 2 Multimedia Design diploma student at TARUMT Kuala Lumpur.
+            </p>
+
+            <br>
+
+            <p>
+                I'm fluent in English, Chinese & Malay. Advanced at Photo / Video Editing, Website Design & Development,
+                Photography, Game Design & Development, 2D Animation, 3D Modeling.</p>
+
+        </div>
+
+        <div class="about-details reveal">
+
+            <div class="detail-box">
+
+                <h3>Education</h3>
+
+                <p>
+                    Diploma in Multimedia Design<br>
+                    Tunku Abdul Rahman University of Management and Tecknology<br>
+                    Malaysia
+                </p>
+
+            </div>
+
+            <div class="detail-box">
+
+                <h3>Software & Skills</h3>
+
+                <div class="skills">
+
+                    <span>Photoshop</span>
+                    <span>Illustrator</span>
+                    <span>Premiere Pro</span>
+                    <span>After Effects</span>
+                    <span>Audition</span>
+                    <span>Figma</span>
+                    <span>VS Code</span>
+                    <span>HTML & CSS</span>
+                    <span>JavaScript</span>
+                    <span>3DS Max</span>
+                    <span>Animate</span>
+                    <span>Unity</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VISUAL DESIGNS -->
+
+    <section class="portfolio-section" id="visual">
+
+        <div class="section-heading reveal">
+
+            <p class="small-title">MY CREATIVE WORK</p>
+
+            <h2>Visual Designs.</h2>
+
+            <p>
+                A collection of my graphic design and illustration projects.
+            </p>
+
+        </div>
+
+        <div class="grid" id="visualGrid"></div>
+
+    </section>
+
+
+    <!-- WEBSITE DESIGNS -->
+
+    <section class="web-section" id="web">
+
+        <div class="section-heading reveal">
+
+            <p class="small-title">DIGITAL EXPERIENCES</p>
+
+            <h2>Website Designs.</h2>
+
+            <p>
+                Exploring user interface design and digital experiences
+                through Figma and website development.
+            </p>
+
+        </div>
+
+        <div class="grid" id="webGrid"></div>
+
+    </section>
+
+
+    <!-- PHOTOGRAPHY -->
+
+    <section class="portfolio-section" id="photo">
+
+        <div class="section-heading reveal">
+
+            <p class="small-title">BEHIND THE LENS</p>
+
+            <h2>Photography.</h2>
+
+            <p>
+                Moments, places and perspectives captured through my lens.
+            </p>
+
+        </div>
+
+        <div class="grid" id="photoGrid"></div>
+
+    </section>
+
+
+    <!-- PROJECT PREVIEW MODAL -->
+
+    <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+        <div class="modal-content">
+
+            <button class="close-btn" id="closeModal" aria-label="Close preview">
+                &times;
+            </button>
+
+            <img id="modalImage" src="" alt="Project preview">
+
+            <iframe id="pdfViewer" src="" title="Project PDF preview" style="display:none;">
+            </iframe>
+
+            <h3 id="modalTitle"></h3>
+
+            <p id="modalDescription"></p>
+
+            <a id="pdfNewTab" href="" target="_blank" rel="noopener noreferrer" class="btn btn-outline"
+                style="display:none;">
+                Open PDF in New Tab ↗
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <!-- CONTACT SECTION -->
+
+    <section class="contact-section" id="contact">
+
+        <div class="section-heading reveal">
+
+            <p class="small-title">LET'S CONNECT</p>
+
+            <h2>Get In Touch.</h2>
+
+            <p>
+                Interested in working together or have any questions?
+                Feel free to reach out!
+            </p>
+
+        </div>
+
+        <div class="contact-details reveal">
+
+            <a href="mailto:charlottekher@gmail.com" class="contact-item">
+
+                <h3>Email</h3>
+
+                <p>charlottekher@gmail.com</p>
+
+            </a>
+
+            <a href="https://www.behance.net/karyankher" target="_blank" rel="noopener noreferrer"
+                class="contact-item">
+
+                <h3>Behance</h3>
+
+                <p>View My Portfolio ↗</p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 <span>KAR YAN KHER</span>.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Kuala Lumpur · Malaysia
+        </p>
+
+    </footer>
+    ```
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* =========================
+           PROJECT INFORMATION
+        ========================= */
+
+
+        const img = (id) => {
+            if (id.includes("/") || /\.(jpg|jpeg|png|webp|gif)$/i.test(id)) {
+                return id;
+            }
+
+            return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=85`;
+        };
+
+
+        const sets = {
+
+            visual: [
+                ["Poster Design", "3.jpeg",
+                    "A poster design created using Photoshop."],
+
+                ["Image Manipulation", "cyberpunk.jpg",
+                    "A poster design edited using Photoshop."],
+
+                ["Digital Artwork", "tiger.jpg",
+                    "A digital artwork project."],
+
+                ["Character Design", "Foxy 1.png",
+                    "My original 2D character illustration."],
+
+                ["Character Study", "Foxy.png",
+                    "My 2D character illustration full character sheet."]
+            ],
+
+            web: [
+                [
+                    "Twenty Two",
+                    "twenty-two.jpg",
+                    "Figma Project 01",
+                    "Twenty-Two.pdf",
+                    "https://www.behance.net/gallery/260259207/Twenty-Two"
+                ],
+
+                [
+                    "KTMB Mobile App Refinement",
+                    "ktmb-mobile-app.jpg",
+                    "Figma Project 02",
+                    "KTMB Mobile App.pdf",
+                    "https://www.behance.net/gallery/255819657/KTMB-Mobile-App"
+                ],
+
+                [
+                    "Bramley Yard",
+                    "bramley-yard.jpg",
+                    "Figma Project 03",
+                    "BramleyYard.pdf",
+                    "https://www.behance.net/gallery/260259797/Bramley-Yard"
+                ]
+            ],
+
+            photo: [
+                ["Lakeside Sculpture", "1.jpg",
+                    "Capturing the beauty of sculptures and art installations in natural settings."],
+
+                ["Tree Stump", "2.jpg",
+                    "Capturing natural environments and scenery."],
+
+                ["Night View", "5.jpg",
+                    "Capturing the beauty of night photography and city lights."],
+
+                ["Syrup Drip", "4.jpg",
+                    "Everyday moments and surroundings."]
+
+
+            ]
+
+        };
+
+
+        /* =========================
+           GENERATE PROJECT CARDS
+        ========================= */
+
+        function fill(id, list) {
+
+            const container = document.querySelector(id);
+
+            container.innerHTML = list.map((item, index) => `
+
+        <article class="card reveal"
+            tabindex="0"
+            role="button"
+            aria-label="View ${item[0]}">
+
+            <div class="card-image">
+
+                <img src="${img(item[1])}"
+                    alt="${item[0]}"
+                    loading="lazy">
+
+            </div>
+
+            <div class="card-info">
+
+                <h3>${item[0]}</h3>
+
+                <p>${item[2]}</p>
+
+                ${id === "#webGrid" && item[4] ? `
+    <a href="${item[4]}"
+        class="tag"
+        target="_blank"
+        rel="noopener noreferrer">
+        VIEW PROJECT →
+    </a>
+` : ""}
+
+            </div>
+
+        </article>
+
+    `).join("");
+
+            container.querySelectorAll(".card").forEach(
+                (card, index) => {
+
+                    const open = () => {
+
+                        if (id === "#webGrid") {
+                            openPDF(list[index]);
+                        } else {
+                            openModal(list[index]);
+                        }
+
+                    };
+
+                    card.addEventListener("click", (e) => {
+
+                        if (e.target.closest("a")) {
+                            return;
+                        }
+
+                        open();
+
+                    });
+
+                    card.addEventListener("keydown", (e) => {
+
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            open();
+                        }
+
+                    });
+
+                }
+            );
+
+        }
+
+        fill("#visualGrid", sets.visual);
+        fill("#webGrid", sets.web);
+        fill("#photoGrid", sets.photo);
+
+
+        /* =========================
+           PROJECT MODAL
+        ========================= */
+
+        const modal = document.getElementById("projectModal");
+
+        function openModal(item) {
+
+            document.getElementById("pdfViewer").style.display = "none";
+            document.getElementById("pdfViewer").src = "";
+
+            document.getElementById("pdfNewTab").style.display = "none";
+
+            document.getElementById("modalImage").style.display = "block";
+
+            document.getElementById("modalImage").src = img(item[1]);
+            document.getElementById("modalTitle").textContent = item[0];
+            document.getElementById("modalDescription").textContent = item[2];
+
+            modal.classList.add("show");
+            document.body.style.overflow = "hidden";
+
+            document.getElementById("closeModal").focus();
+
+        }
+
+        function openPDF(item) {
+
+            const viewer = document.getElementById("pdfViewer");
+            const modalImage = document.getElementById("modalImage");
+            const pdfNewTab = document.getElementById("pdfNewTab");
+
+            modalImage.style.display = "none";
+
+            viewer.style.display = "block";
+            viewer.src = item[3];
+
+            pdfNewTab.href = item[3];
+            pdfNewTab.style.display = "inline-block";
+
+            document.getElementById("modalTitle").textContent = item[0];
+
+            document.getElementById("modalDescription").textContent =
+                "Browse through the project presentation below.";
+
+            modal.classList.add("show");
+
+            document.body.style.overflow = "hidden";
+
+            document.getElementById("closeModal").focus();
+
+        }
+
+        function closeModal() {
+
+            modal.classList.remove("show");
+            document.body.style.overflow = "";
+
+            document.getElementById("pdfViewer").src = "";
+
+        }
+
+        document.getElementById("closeModal")
+            .addEventListener("click", closeModal);
+
+        modal.addEventListener("click", (e) => {
+
+            if (e.target === modal) {
+                closeModal();
+            }
+
+        });
+
+        document.addEventListener("keydown", (e) => {
+
+            if (e.key === "Escape") {
+                closeModal();
+            }
+
+        });
+
+
+        /* =========================
+           MOBILE NAVIGATION
+        ========================= */
+
+        const nav = document.getElementById("nav");
+        const menuBtn = document.getElementById("menuBtn");
+
+        menuBtn.addEventListener("click", () => {
+
+            const isOpen = nav.classList.toggle("open");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                nav.classList.remove("open");
+
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.textContent = "☰";
+
+            });
+
+        });
+
+
+        /* =========================
+           SCROLL REVEAL ANIMATION
+        ========================= */
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("active");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        function observeReveal() {
+
+            document.querySelectorAll(".reveal:not(.active)")
+                .forEach(element => observer.observe(element));
+
+        }
+
+        observeReveal();
+
+
+        /* =========================
+           ACTIVE NAVIGATION
+        ========================= */
+
+        const sections = document.querySelectorAll(
+    "#home, #visual, #web, #photo, #contact"
+);
+
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        const sectionObserver = new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        navLinks.forEach(link => {
+
+                            link.classList.toggle(
+                                "active",
+                                link.getAttribute("href") ===
+                                "#" + entry.target.id
+                            );
+
+                        });
+
+                    }
+
+                });
+
+            },
+            {
+                rootMargin: "-30% 0px -60% 0px"
+            }
+        );
+
+        sections.forEach(section => {
+            sectionObserver.observe(section);
+        });
+
+    </script>
+
+</body>
+
+</html>
